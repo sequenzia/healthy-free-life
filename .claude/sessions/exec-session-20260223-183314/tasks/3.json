@@ -1,0 +1,37 @@
+{
+  "id": "3",
+  "subject": "Build responsive app layout shell with mobile-first navigation",
+  "description": "Create the main application layout with navigation, mobile responsiveness, and page structure.\n\n- Build root layout component with header, sidebar/bottom nav, and content area\n- Implement mobile-first responsive design:\n  - Mobile: bottom tab navigation\n  - Tablet/Desktop: sidebar navigation\n- Navigation items: Dashboard, Trackers (HEC, Measurements, Vitality, Meals), Course, Profile\n- Admin navigation items (conditional on role): Users, Cohorts, Content, Alerts\n- Apply wellness-themed design tokens (colors, typography, spacing)\n- Implement loading states and page transitions\n- Ensure minimum 44x44px touch targets on mobile (WCAG)\n- Add skip-to-content link for keyboard navigation\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Layout renders correctly on mobile (375px), tablet (768px), and desktop (1280px)\n- [ ] Navigation highlights active page\n- [ ] Admin nav items only visible to admin role users\n- [ ] Skip-to-content link works for keyboard navigation\n\n_Edge Cases:_\n- [ ] Layout handles long content without overflow issues\n- [ ] Navigation works with JavaScript disabled (progressive enhancement)\n\n_Error Handling:_\n- [ ] Graceful fallback if navigation state fails to load\n\n_Performance:_\n- [ ] Layout shell renders within 100ms (no layout shift)\n\n**Testing Requirements:**\n• Component: Layout renders at 3+ viewport sizes\n• Component: Navigation state management\n• Accessibility: WCAG 2.1 AA compliance (contrast, touch targets, keyboard nav)\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 6.5, 9.1",
+  "activeForm": "Building app layout shell",
+  "status": "completed",
+  "blocks": [
+    "6",
+    "9",
+    "11",
+    "12",
+    "15",
+    "17",
+    "23",
+    "25",
+    "29",
+    "33",
+    "35",
+    "37",
+    "38",
+    "39"
+  ],
+  "blockedBy": [
+    "1"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "6.5 Accessibility, 9.1",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Infrastructure",
+    "task_uid": "metabolic-reboot:infra:layout-shell:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

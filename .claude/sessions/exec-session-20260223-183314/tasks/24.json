@@ -1,0 +1,30 @@
+{
+  "id": "24",
+  "subject": "Create Notification model and set up Resend email integration",
+  "description": "Create the Notification data model and configure Resend for transactional email delivery.\n\n- Create Notification entity migration:\n  - id (UUID), user_id (FK→User), type (reminder/module_unlock/coach_message/alert), title, body, is_read (default false), email_sent (default false), created_at\n  - Indexes: (user_id, is_read), (user_id)\n- Set up Resend SDK integration:\n  - Configure API key via environment variable\n  - Create email sending utility function with retry logic (3 attempts, exponential backoff)\n  - Build email templates:\n    - Invitation email (registration link)\n    - Magic link login email\n    - Weekly tracking reminder\n    - Module unlock notification\n    - Coach message notification\n  - Handle email delivery failures gracefully\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Notification entity created with correct schema and indexes\n- [ ] Resend SDK configured and sends test email successfully\n- [ ] Email templates render correctly for all notification types\n- [ ] Email sending retries on failure (3 attempts, exponential backoff)\n- [ ] email_sent flag set after successful delivery\n\n_Edge Cases:_\n- [ ] Resend API rate limiting handled with backoff\n- [ ] Large batch of emails queued and sent sequentially\n\n_Error Handling:_\n- [ ] Resend API failure logged and notification marked as email_sent=false\n- [ ] Invalid email address handled gracefully\n- [ ] Missing environment variable fails fast at startup with clear message\n\n**Testing Requirements:**\n• Unit: Email template rendering\n• Unit: Retry logic with exponential backoff\n• Integration: Notification CRUD operations\n• Integration: Resend API calls (with test/sandbox mode)\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.9, 7.3",
+  "activeForm": "Setting up notifications and email",
+  "status": "completed",
+  "blocks": [
+    "25",
+    "26",
+    "39"
+  ],
+  "blockedBy": [
+    "2"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.9 Notification System, 7.3 Data Models",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Notification System",
+    "task_uid": "metabolic-reboot:notifications:model-email:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications",
+    "produces_for": [
+      "25",
+      "26"
+    ]
+  }
+}

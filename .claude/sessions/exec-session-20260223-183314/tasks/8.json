@@ -1,0 +1,33 @@
+{
+  "id": "8",
+  "subject": "Implement weekly assessment API endpoints",
+  "description": "Build API endpoints for creating, updating, and retrieving weekly assessments (HEC + vitality scores).\n\n- **POST /api/tracking/weekly-assessment**: Create or update (upsert on user_id + week_of)\n  - Request: { week_of, hunger, energy, cravings, sleep?, mood?, skin?, digestion?, pain?, stress_management? }\n  - Response: Full assessment with computed total_hec, total_vitality, hec_status, scenario (if detectable)\n  - Validate all scores are integers 1-10\n  - Compute total_hec = hunger + energy + cravings\n  - Compute hec_status: <15 = \"out_of_check\", 15-20 = \"good\", 20+ = \"great\"\n  - week_of must be a Monday date\n  - Cannot enter for future weeks\n- **GET /api/tracking/weekly-assessment**: Retrieve history\n  - Query params: ?weeks=N (default 12)\n  - Returns array ordered by week_of descending\n  - Include computed fields\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Create new assessment with valid scores\n- [ ] Update existing assessment for same week (upsert)\n- [ ] Total HEC auto-calculated correctly\n- [ ] HEC status thresholds: <15 out_of_check, 15-20 good, 20+ great\n- [ ] Vitality total auto-calculated from non-null scores\n- [ ] History returns assessments in descending week order\n\n_Edge Cases:_\n- [ ] Prevent future week entries\n- [ ] Allow partial vitality (HEC required, vitality optional)\n- [ ] Edit timestamps logged on update\n- [ ] First week shows empty state gracefully\n\n_Error Handling:_\n- [ ] Scores outside 1-10 return 400 with field-specific errors\n- [ ] Invalid week_of format returns 400\n- [ ] Unauthenticated request returns 401\n\n_Performance:_\n- [ ] API response < 200ms (P50)\n\n**Testing Requirements:**\n• Unit: HEC total and status calculation\n• Unit: Input validation (score ranges, date format)\n• Integration: Upsert behavior (create then update)\n• Integration: History retrieval with week filtering\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.2, 7.4",
+  "activeForm": "Implementing assessment API",
+  "status": "completed",
+  "blocks": [
+    "9",
+    "12",
+    "19",
+    "22"
+  ],
+  "blockedBy": [
+    "2",
+    "7"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.2 HEC Tracker, 7.4 API",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Weekly HEC Tracker",
+    "task_uid": "metabolic-reboot:hec:api:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)",
+    "produces_for": [
+      "9",
+      "12",
+      "19"
+    ]
+  }
+}

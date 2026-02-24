@@ -1,0 +1,23 @@
+{
+  "id": "16",
+  "subject": "Build monthly meal compliance calendar view",
+  "description": "Create a monthly calendar view showing meal compliance at a glance with color-coded days.\n\n- Build monthly calendar component:\n  - Grid layout showing all days of the month\n  - Color-coded days based on compliance status:\n    - Green: fully compliant (100% of expected meals logged with correct pattern)\n    - Yellow: partially compliant (some meals logged or partial pattern match)\n    - Red: not logged (no meal entries for the day)\n    - Gray: future dates\n  - Click on a day navigates to that day's meal tracker view\n- Month navigation (prev/next month, month/year picker)\n- Monthly compliance statistics summary (% days compliant, streak count)\n- Responsive design (full calendar on desktop, compact view on mobile)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Calendar displays all days of the month with correct color coding\n- [ ] Green/yellow/red/gray logic matches compliance calculation\n- [ ] Clicking a day navigates to daily meal tracker for that date\n- [ ] Month navigation works correctly\n- [ ] Monthly statistics summary displayed\n\n_Edge Cases:_\n- [ ] Month with no data shows all gray/red\n- [ ] Current day shown with special indicator\n- [ ] Partial month at program start handled correctly\n\n_Error Handling:_\n- [ ] Data loading failure shows error state with retry\n\n**Testing Requirements:**\n• Component: Calendar renders with correct color coding\n• Component: Month navigation updates view\n• E2E: View calendar, click day, verify navigation\n• Accessibility: Calendar accessible via keyboard, day status announced\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.5",
+  "activeForm": "Building compliance calendar",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "13",
+    "14"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.5 Meal Tracker",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Meal Tracker",
+    "task_uid": "metabolic-reboot:meals:calendar-ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

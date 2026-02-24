@@ -1,0 +1,23 @@
+{
+  "id": "12",
+  "subject": "Build vitality tracker UI with entry form, radar chart, and trend lines",
+  "description": "Create the vitality tracker page with entry form, radar/spider chart, and individual category trends.\n\nNote: Vitality data is stored within the WeeklyAssessment entity and shares the weekly assessment API endpoint.\n\n- Build vitality entry form:\n  - 6 categories rated 1-10: Sleep, Mood, Skin, Digestion, Pain, Stress Management\n  - Scale labels per category (e.g., Pain: 1=\"Severe pain\" → 10=\"Pain-free\")\n  - Note: Pain scale is inverted from typical — 10 = pain-free (matches PDF convention)\n  - Auto-calculated total vitality score\n  - Week selector synced with HEC entry\n- Build vitality radar/spider chart (Recharts):\n  - 6 axes for current week's scores\n  - Shows balance across all categories at a glance\n  - Optional overlay of previous week for comparison\n- Build individual category trend lines:\n  - Per-category trend over time\n  - Identify categories that are improving vs flat vs declining\n- Build history view with vitality scores per week\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] User can rate all 6 vitality categories on 1-10 scale\n- [ ] Total vitality score auto-calculated\n- [ ] Radar chart displays current week's 6 categories\n- [ ] Individual category trends visible over time\n- [ ] History view shows vitality scores per week\n\n_Edge Cases:_\n- [ ] Vitality can be submitted without HEC (both are optional independently)\n- [ ] Pain scale label correctly inverted (1=severe, 10=pain-free)\n- [ ] First week shows radar chart with single data point\n\n_Error Handling:_\n- [ ] Partial submission (some categories blank) accepted with warning\n\n**Testing Requirements:**\n• Component: Radar chart renders with 6 axes\n• Component: Category trend lines render correctly\n• E2E: Enter vitality scores, verify radar chart updates\n• Accessibility: Chart includes text-based summary for screen readers\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.4 (US-005)",
+  "activeForm": "Building vitality tracker UI",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "3",
+    "8"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.4 Vitality Tracker",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Vitality Tracker",
+    "task_uid": "metabolic-reboot:vitality:ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

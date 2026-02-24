@@ -1,0 +1,25 @@
+{
+  "id": "6",
+  "subject": "Build sign-in page with email/password, magic link, and Google OAuth",
+  "description": "Create the sign-in page UI presenting all three authentication options.\n\n- Build sign-in page with three auth method options:\n  - Email/password form (email input, password input, submit)\n  - Magic link option (email input, \"Send login link\" button)\n  - Google OAuth button (\"Sign in with Google\")\n- Implement form validation (email format, password required)\n- Handle loading states during authentication\n- Display error messages from auth callbacks\n- Redirect to dashboard on successful sign-in\n- Remember last-used auth method (localStorage)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Sign-in page presents all three options clearly\n- [ ] Email/password form authenticates and redirects on success\n- [ ] Magic link sends email and shows confirmation message\n- [ ] Google button initiates OAuth flow\n- [ ] Session persists after sign-in\n\n_Edge Cases:_\n- [ ] Form handles rapid repeated submissions (debounce)\n- [ ] Magic link confirmation handles email delivery delay gracefully\n\n_Error Handling:_\n- [ ] Invalid credentials show \"Invalid email or password\"\n- [ ] Locked account shows \"Account temporarily locked. Try again in 15 minutes.\"\n- [ ] Magic link failure shows \"Unable to send login link. Please try password login.\"\n\n**Testing Requirements:**\n• Component: All three auth method UIs render correctly\n• Component: Form validation (email format, required fields)\n• E2E: Sign-in with email/password\n• Accessibility: Keyboard navigation through form, ARIA labels\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.1 (US-002)",
+  "activeForm": "Building sign-in page",
+  "status": "completed",
+  "blocks": [
+    "18"
+  ],
+  "blockedBy": [
+    "3",
+    "4"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.1 Authentication",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Invite-Only Authentication",
+    "task_uid": "metabolic-reboot:auth:signin-page:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

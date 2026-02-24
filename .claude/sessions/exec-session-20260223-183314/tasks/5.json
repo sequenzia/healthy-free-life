@@ -1,0 +1,24 @@
+{
+  "id": "5",
+  "subject": "Implement invite-only registration flow with token validation",
+  "description": "Build the invitation-based registration system that restricts platform access to invited users only.\n\n- Implement invitation token generation (unique, time-limited, 7-day default expiry)\n- Build registration page that:\n  - Validates invitation token from URL parameter\n  - Shows \"invite-only\" message if no valid token\n  - Presents registration form (name, email pre-filled from invitation, password)\n  - Allows choosing auth method (email/password or Google)\n- Implement server-side registration logic:\n  - Validate token is pending and not expired\n  - Create user account with status 'active'\n  - Mark invitation as 'accepted'\n  - Sync with membership.io (if configured — Phase 3 concern, stub for now)\n  - Auto-sign-in after registration\n- Block direct navigation to registration without valid invitation\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Admin can generate invitation with unique token\n- [ ] Invitation email contains registration link with token\n- [ ] Invited user can complete registration\n- [ ] Users without invitation cannot register\n- [ ] Admin can view pending, accepted, and expired invitations\n\n_Edge Cases:_\n- [ ] Expired invitation link (>7 days) shows clear error message\n- [ ] Already-accepted invitation link shows \"already used\" message\n- [ ] User tries Google sign-in with email different from invitation\n\n_Error Handling:_\n- [ ] Invalid token: \"This invitation has expired. Please contact your coach.\"\n- [ ] Email already registered: \"This email is already registered\"\n- [ ] Registration failure rolls back cleanly (no orphaned records)\n\n**Testing Requirements:**\n• Unit: Token generation uniqueness and expiry calculation\n• Integration: Full registration flow with valid/expired/used tokens\n• Integration: Invitation status transitions (pending → accepted/expired)\n• E2E: Complete registration workflow\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.1 (US-001)",
+  "activeForm": "Implementing registration flow",
+  "status": "completed",
+  "blocks": [
+    "18"
+  ],
+  "blockedBy": [
+    "4"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.1 Authentication",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Invite-Only Authentication",
+    "task_uid": "metabolic-reboot:auth:registration-flow:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

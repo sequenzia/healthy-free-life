@@ -1,0 +1,24 @@
+{
+  "id": "1",
+  "subject": "Initialize Next.js project with TypeScript, Tailwind CSS, and shadcn/ui",
+  "description": "Set up the foundational project structure for the Metabolic Reboot platform.\n\n- Initialize Next.js with App Router and TypeScript\n- Configure Tailwind CSS with a wellness-oriented color palette\n- Install and configure shadcn/ui component library\n- Set up ESLint and Prettier\n- Configure path aliases (@/ for src)\n- Add base environment variable structure (.env.local.example)\n- Set up project directory structure (app/, components/, lib/, types/)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Next.js dev server starts without errors\n- [ ] TypeScript compilation succeeds with strict mode\n- [ ] Tailwind CSS classes apply correctly\n- [ ] shadcn/ui components render correctly\n- [ ] App Router pages resolve correctly\n\n_Edge Cases:_\n- [ ] Environment variables load correctly in development\n\n_Error Handling:_\n- [ ] Build completes without warnings or errors\n\n**Testing Requirements:**\n• Unit: TypeScript compilation check\n• Integration: Dev server starts and serves pages\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 7.2, 9.1",
+  "activeForm": "Initializing Next.js project",
+  "status": "completed",
+  "blocks": [
+    "2",
+    "3",
+    "4"
+  ],
+  "blockedBy": [],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "S",
+    "source_section": "7.2 Tech Stack, 9.1",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Infrastructure",
+    "task_uid": "metabolic-reboot:infra:project-init:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

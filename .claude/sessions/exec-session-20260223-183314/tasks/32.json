@@ -1,0 +1,22 @@
+{
+  "id": "32",
+  "subject": "Build resource library with PDF upload and download",
+  "description": "Implement file storage and download functionality for course module PDF resources.\n\n- Set up file storage:\n  - Configure Vercel Blob or S3 for PDF storage\n  - Environment-based storage configuration\n  - File size limits (reasonable for PDFs — e.g., 50MB max)\n  - MIME type validation (restrict to PDF and common document types)\n\n- Build upload functionality (admin use — full UI in Phase 4):\n  - API endpoint: POST /api/admin/resources/upload\n  - Accept file upload, store in Blob/S3\n  - Create ModuleResource record linking to module\n  - Return file URL\n\n- Build download functionality (user-facing):\n  - Resource list component on module detail page\n  - Download link per resource (title, file type indicator)\n  - Signed URLs for secure access (if using S3)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] PDFs upload to storage successfully\n- [ ] ModuleResource record created with correct metadata\n- [ ] Download links work across browsers\n- [ ] Resources display on module detail page with title and type\n\n_Edge Cases:_\n- [ ] Large PDF (50MB) uploads without timeout\n- [ ] Non-PDF file type rejected with clear error\n- [ ] Module with 0 resources — no resource section shown\n\n_Error Handling:_\n- [ ] Upload failure returns clear error message\n- [ ] Storage service unavailable — graceful error\n- [ ] Download of deleted/missing file — 404 with message\n\n**Testing Requirements:**\n• Unit: File type validation\n• Integration: Upload and download flow\n• Integration: ModuleResource CRUD\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.8, 9.3",
+  "activeForm": "Building resource library",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "27"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.8 Course Content, 9.3",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Time-Gated Course Content",
+    "task_uid": "metabolic-reboot:course:resource-library:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 3,
+    "spec_phase_name": "Content Delivery"
+  }
+}

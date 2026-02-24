@@ -1,0 +1,29 @@
+{
+  "id": "14",
+  "subject": "Implement eating plan compliance calculation logic",
+  "description": "Build the business logic for calculating daily and weekly meal compliance based on the user's active eating plan variant.\n\nThree eating plan variants with different compliance rules:\n\n**3:2:1 Plan** (Standard):\n- 3 meals total + 1 protein-rich snack\n- 2 meals must have A+B+C+D (protein + greens + fats + starch)\n- 1 meal must have A+B only (no starch)\n- Snack: protein-focused\n\n**4:2:2 Plan** (Exerciser):\n- 4 meals total + optional snack\n- 2 meals have A+B only (no starch)\n- 2 meals have A+B+D (small starch)\n- Optional snack\n\n**3:3 Plan** (Weight Maintenance):\n- 3 meals total + protein snack\n- All 3 meals have A+B+C+D\n- Plus protein snack\n\nCompliance scoring:\n- Per-meal compliance: does the meal match its expected pattern?\n- Daily compliance: % of expected meals logged with correct pattern\n- Calendar color coding: green = fully compliant, yellow = partial, red = not logged\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] 3:2:1 compliance correctly identifies 2 A+B+C+D meals and 1 A+B meal\n- [ ] 4:2:2 compliance correctly identifies 2 A+B meals and 2 A+B+D meals\n- [ ] 3:3 compliance correctly identifies 3 A+B+C+D meals\n- [ ] Daily compliance percentage calculated correctly\n- [ ] Calendar day color coding: green (100%), yellow (partial), red (not logged), gray (future)\n\n_Edge Cases:_\n- [ ] User changes eating plan mid-program — historical data retains original plan context\n- [ ] Incomplete day (some meals logged, some not) = yellow/partial\n- [ ] Extra meals beyond plan (Meal 4 on 3:2:1) don't penalize compliance\n- [ ] Snack logging optional (doesn't affect compliance %)\n\n_Error Handling:_\n- [ ] Unknown eating plan variant handled gracefully (default to 3:2:1)\n\n**Testing Requirements:**\n• Unit: Compliance calculation for each plan variant with various meal combinations\n• Unit: Edge cases — partial days, extra meals, plan changes\n• Unit: Calendar color coding logic\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.5 Technical Notes",
+  "activeForm": "Implementing compliance logic",
+  "status": "completed",
+  "blocks": [
+    "15",
+    "16"
+  ],
+  "blockedBy": [
+    "13"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.5 Meal Tracker",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Meal Tracker",
+    "task_uid": "metabolic-reboot:meals:compliance-logic:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)",
+    "produces_for": [
+      "15",
+      "16"
+    ]
+  }
+}

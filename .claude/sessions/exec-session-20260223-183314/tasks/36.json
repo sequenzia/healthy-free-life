@@ -1,0 +1,28 @@
+{
+  "id": "36",
+  "subject": "Implement cohort analytics API endpoint",
+  "description": "Build the admin API endpoint for cohort-level analytics and aggregated metrics.\n\n- **GET /api/admin/cohort/:cohortId/overview**: Cohort analytics\n  - Response includes:\n    - `cohort`: { id, name, start_date }\n    - `total_users`: count of users in cohort\n    - `active_this_week`: count who logged tracking data this week\n    - `average_hec`: mean total_hec across all active users (latest week)\n    - `average_compliance`: mean meal compliance rate across active users\n    - `scenario_distribution`: { scenario_1: N, scenario_2: N, scenario_3: N, scenario_4: N }\n    - `engagement_metrics`: { tracked_this_week_pct, average_streak }\n    - `alerts`: Array of active coach alerts for cohort users\n  - Admin role required\n\n- Efficient aggregation queries (GROUP BY, AVG, COUNT)\n- Filter active users only (exclude deactivated)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Cohort overview returns correct user count\n- [ ] Average HEC calculated across active users\n- [ ] Average compliance calculated correctly\n- [ ] Scenario distribution counts correct\n- [ ] Engagement metrics (% tracked this week, streaks) accurate\n- [ ] Active alerts listed for cohort users\n\n_Edge Cases:_\n- [ ] Empty cohort (no users) returns zeros/empty arrays\n- [ ] Cohort with only inactive users returns zero active\n- [ ] Users with no data this week excluded from averages\n\n_Error Handling:_\n- [ ] Non-existent cohort returns 404\n- [ ] Non-admin request returns 403\n\n_Performance:_\n- [ ] Response < 500ms for cohort with 100 users\n\n**Testing Requirements:**\n• Unit: Aggregation calculation correctness\n• Integration: Cohort overview with seeded multi-user data\n• Performance: Response time with 100 users in cohort\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.10 (US-016), 7.4",
+  "activeForm": "Implementing cohort analytics API",
+  "status": "completed",
+  "blocks": [
+    "37"
+  ],
+  "blockedBy": [
+    "2",
+    "19"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.10 Admin Dashboard, 7.4 API",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Admin Dashboard",
+    "task_uid": "metabolic-reboot:admin:cohort-api:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 4,
+    "spec_phase_name": "Admin Dashboard",
+    "produces_for": [
+      "37"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/weekly-reminders",
+      "schedule": "0 8 * * 1"
+    },
+    {
+      "path": "/api/cron/inactive-alerts",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/hec-decline-alerts",
+      "schedule": "0 7 * * 1"
+    },
+    {
+      "path": "/api/cron/invitation-expiration",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/module-unlock-notifications",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}

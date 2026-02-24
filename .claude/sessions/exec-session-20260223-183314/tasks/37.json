@@ -1,0 +1,23 @@
+{
+  "id": "37",
+  "subject": "Build admin cohort overview dashboard",
+  "description": "Create the admin cohort overview page showing aggregate analytics and group performance.\n\n- Build cohort overview page:\n  - Cohort selector (dropdown for active cohorts)\n  - Summary metrics cards: total users, active this week, average HEC, average compliance\n  - Scenario distribution chart (bar or pie chart showing users per scenario)\n  - Engagement metrics: % tracked this week, streak counts\n  - Sortable/filterable user list within cohort:\n    - Columns: name, current scenario, HEC trend, compliance rate, last activity\n    - Sort by any column\n    - Filter by scenario, activity status\n    - Click row navigates to admin user profile (task #35)\n  - Active alerts section (users needing attention)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Cohort selector switches between cohorts\n- [ ] Summary metrics display correctly\n- [ ] Scenario distribution chart renders\n- [ ] User list sortable by all columns\n- [ ] User list filterable by scenario\n- [ ] Click user navigates to admin user profile\n\n_Edge Cases:_\n- [ ] No cohorts exist — show setup guidance\n- [ ] Empty cohort — show \"no users enrolled\" state\n- [ ] All scenarios empty — chart handles gracefully\n\n_Error Handling:_\n- [ ] Data loading failure shows error with retry\n- [ ] Large cohort (500 users) paginates user list\n\n**Testing Requirements:**\n• Component: Metrics cards render with correct values\n• Component: Scenario chart renders distribution\n• Component: User list sorting and filtering\n• E2E: Navigate cohort dashboard, filter users, click to profile\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.10 (US-016)",
+  "activeForm": "Building cohort dashboard",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "3",
+    "36"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "L",
+    "source_section": "5.10 Admin Dashboard",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Admin Dashboard",
+    "task_uid": "metabolic-reboot:admin:cohort-dashboard:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 4,
+    "spec_phase_name": "Admin Dashboard"
+  }
+}

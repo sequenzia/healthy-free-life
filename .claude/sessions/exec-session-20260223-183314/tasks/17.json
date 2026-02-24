@@ -1,0 +1,23 @@
+{
+  "id": "17",
+  "subject": "Build user profile page with settings and eating plan selection",
+  "description": "Create the user profile page where users can view their info and configure preferences.\n\n- Display user profile information (name, email, enrollment date, cohort)\n- Eating plan selector:\n  - 3:2:1 (Standard), 4:2:2 (Exerciser), 3:3 (Weight Maintenance)\n  - Show description of each plan\n  - Change takes effect immediately for future tracking\n- Notification preferences:\n  - Toggle email reminders on/off\n  - Configure reminder day/time for weekly assessment\n- Display account status and enrollment information\n- Basic profile editing (name)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Profile displays user name, email, enrollment date\n- [ ] Eating plan selector shows all three options with descriptions\n- [ ] Plan change saves and takes effect for future tracking\n- [ ] Notification preferences toggle and save\n- [ ] Name can be edited and saved\n\n_Edge Cases:_\n- [ ] Eating plan change mid-program preserves historical data context\n- [ ] Email address not editable (tied to auth)\n\n_Error Handling:_\n- [ ] Save failure shows error with retry\n\n**Testing Requirements:**\n• Component: Profile renders with correct user data\n• Component: Eating plan selector updates\n• Integration: Profile updates persist to database\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 9.1",
+  "activeForm": "Building user profile page",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "3",
+    "4"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "S",
+    "source_section": "9.1 Phase 1",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Infrastructure",
+    "task_uid": "metabolic-reboot:profile:ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

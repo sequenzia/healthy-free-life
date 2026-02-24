@@ -1,0 +1,26 @@
+{
+  "id": "18",
+  "subject": "Add E2E tests for Phase 1 critical workflows",
+  "description": "Write Playwright end-to-end tests covering the Phase 1 critical user paths from the spec's testing strategy.\n\n**Critical Path 1: User Registration & First Tracking Entry**\n1. Admin sends invitation to email\n2. User clicks registration link\n3. User completes registration (email/password)\n4. User enters first HEC assessment\n5. User enters first body measurements\n\n**Critical Path 2: Weekly Assessment (partial — AIM detection in Phase 2)**\n1. User navigates to weekly assessment\n2. User enters HEC scores\n3. User views calculated total and status\n4. User views history\n\n**Critical Path 3: Daily Meal Tracking**\n1. User opens meal tracker for today\n2. User checks A, B, C for Meal 1\n3. User rates post-meal HEC\n4. User switches to detailed mode\n5. User views monthly calendar\n\n**Accessibility:**\n- Run axe-core accessibility audit on all pages\n- Verify keyboard navigation on forms\n- Verify WCAG 2.1 AA color contrast\n\n**Responsiveness:**\n- Test at mobile (375px), tablet (768px), and desktop (1280px) viewports\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] All three critical paths pass end-to-end\n- [ ] Tests run in CI pipeline\n- [ ] Tests use test database with seeded data\n- [ ] Accessibility audit passes with no critical violations\n\n_Edge Cases:_\n- [ ] Tests handle loading states and async operations\n- [ ] Tests are not flaky (deterministic selectors)\n\n**Testing Requirements:**\n• E2E: Critical Path 1 — Registration to first tracking\n• E2E: Critical Path 2 — Weekly assessment flow\n• E2E: Critical Path 3 — Daily meal tracking flow\n• Accessibility: axe-core audit on all form pages\n• Responsive: Viewport testing at 3+ sizes\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 10.2",
+  "activeForm": "Writing E2E tests for Phase 1",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "5",
+    "6",
+    "9",
+    "11",
+    "15"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "L",
+    "source_section": "10.2 Test Scenarios",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Testing",
+    "task_uid": "metabolic-reboot:testing:e2e-phase1:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

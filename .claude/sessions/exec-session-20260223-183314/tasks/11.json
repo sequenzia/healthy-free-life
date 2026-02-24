@@ -1,0 +1,25 @@
+{
+  "id": "11",
+  "subject": "Build body measurements tracker UI with entry form and progress charts",
+  "description": "Create the body measurements page with entry form, progress charts, and week-over-week change display.\n\n- Build measurement entry form:\n  - Weekly fields: Weight, Bust, Waist, Hips\n  - Monthly fields (always available, UI hint for \"every 4 weeks\"): Chest, Upper Arm L/R, Thigh L/R\n  - Unit display in inches (with potential cm toggle)\n  - Auto-calculated total inches from filled fields\n  - Week selector (current week default, can edit past)\n- Build history view:\n  - Table showing all measurements per week\n  - Week-over-week change indicators (↑/↓ with delta values)\n  - Highlight areas where positive change is occurring\n- Build progress charts (Recharts):\n  - Weight trend line over time\n  - Total inches trend line over time\n  - Responsive, accessible colors\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] User can enter weight and any combination of measurements\n- [ ] Total inches auto-calculated and displayed\n- [ ] Week-over-week change shown (gained/lost per measurement area)\n- [ ] Progress charts show weight and total inches over time\n- [ ] Past weeks editable/backfillable\n\n_Edge Cases:_\n- [ ] Skipping optional monthly measurements accepted\n- [ ] Soft warning for unrealistic values (allow save)\n\n_Error Handling:_\n- [ ] Zero values rejected with clear message\n- [ ] Save failure preserves form state\n\n**Testing Requirements:**\n• Component: Form renders with correct field groups\n• Component: Change indicators display correctly\n• E2E: Enter measurements, save, verify history and charts\n• Accessibility: Form labels, keyboard navigation\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.3 (US-004)",
+  "activeForm": "Building measurements tracker UI",
+  "status": "completed",
+  "blocks": [
+    "18"
+  ],
+  "blockedBy": [
+    "3",
+    "10"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "L",
+    "source_section": "5.3 Body Measurements Tracker",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Body Measurements Tracker",
+    "task_uid": "metabolic-reboot:measurements:ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

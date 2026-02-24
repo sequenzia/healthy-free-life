@@ -1,0 +1,23 @@
+{
+  "id": "25",
+  "subject": "Build in-app notification system with bell UI and notification center",
+  "description": "Create the in-app notification UI with bell icon, unread count badge, and notification center.\n\n- Build notification bell component (in app header):\n  - Bell icon with unread count badge\n  - Badge shows count of unread notifications\n  - Click opens notification dropdown/panel\n- Build notification center panel:\n  - List of all recent notifications (newest first)\n  - Read/unread visual distinction\n  - Click marks as read\n  - Notification types: reminder, module_unlock, coach_message, alert\n  - Type-specific icons and styling\n  - \"Mark all as read\" action\n- Notification fetching:\n  - Load on page load\n  - Poll for new notifications (reasonable interval, no WebSocket needed)\n- User notification preferences:\n  - Toggle email reminders on/off\n  - Configure weekly assessment reminder day/time\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Bell icon shows unread count badge\n- [ ] Clicking bell opens notification center\n- [ ] Notifications listed newest first with read/unread states\n- [ ] Clicking notification marks it as read\n- [ ] \"Mark all as read\" clears all unread\n- [ ] Notification preferences saveable\n- [ ] Polling picks up new notifications\n\n_Edge Cases:_\n- [ ] Zero unread notifications — no badge shown\n- [ ] Large notification count (100+) paginated\n- [ ] Notification arrives while center is open — appears at top\n\n_Error Handling:_\n- [ ] Polling failure silently retries without disrupting UI\n- [ ] Notification center shows empty state if no notifications\n\n**Testing Requirements:**\n• Component: Bell renders with correct unread count\n• Component: Notification center lists items correctly\n• Integration: Notification read status updates persist\n• Accessibility: Bell and notifications keyboard accessible\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.9 (US-013)",
+  "activeForm": "Building notification UI",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "3",
+    "24"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.9 Notification System",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Notification System",
+    "task_uid": "metabolic-reboot:notifications:ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "27",
+  "subject": "Create course content data models and migrations",
+  "description": "Create database schema and migrations for course content entities.\n\n- **CourseModule**: id (UUID), title, description (text), phase (prepare/reboot), unlock_day_offset (int, default 0), sort_order (int), content_body (text), video_embed_code (text), is_published (bool, default false), created_at, updated_at\n  - Index: (phase, sort_order)\n- **ModuleResource**: id (UUID), module_id (FK→CourseModule), title, file_url (varchar 500), file_type (varchar 50), sort_order (int), created_at\n- **UserModuleProgress**: id (UUID), user_id (FK→User), module_id (FK→CourseModule), viewed_at (timestamp nullable), completed_at (timestamp nullable)\n  - Unique index: (user_id, module_id)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] All 3 entities created with correct field types\n- [ ] Migrations run successfully\n- [ ] Foreign key relationships enforce referential integrity\n- [ ] Unique constraint on (user_id, module_id) for progress\n- [ ] Indexes created per spec\n\n_Edge Cases:_\n- [ ] Module with no resources — valid\n- [ ] Module with no video — valid (content_body only)\n\n_Error Handling:_\n- [ ] Cascade delete: deleting module removes resources and progress\n\n**Testing Requirements:**\n• Unit: Schema validation\n• Integration: CRUD on all 3 entities\n• Integration: Referential integrity enforcement\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 7.3",
+  "activeForm": "Creating course content models",
+  "status": "completed",
+  "blocks": [
+    "28",
+    "31",
+    "32",
+    "38"
+  ],
+  "blockedBy": [
+    "2"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "S",
+    "source_section": "7.3 Data Models",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Time-Gated Course Content",
+    "task_uid": "metabolic-reboot:course:models:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 3,
+    "spec_phase_name": "Content Delivery",
+    "produces_for": [
+      "28",
+      "31",
+      "32"
+    ]
+  }
+}

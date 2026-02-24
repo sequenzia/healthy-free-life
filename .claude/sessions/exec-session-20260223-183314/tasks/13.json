@@ -1,0 +1,33 @@
+{
+  "id": "13",
+  "subject": "Implement meal tracking API endpoints",
+  "description": "Build API endpoints for creating, updating, and retrieving meal entries.\n\n- **POST /api/tracking/meal**: Create or update meal entry (upsert on user_id + date + meal_slot)\n  - Request: { date, meal_slot (1-5), protein, greens, fats, starch, hec_hunger?, hec_energy?, hec_cravings?, notes? }\n  - meal_slot: 1-4 = meals, 5 = snack\n  - Boolean fields for ABCD: protein (A), greens (B), fats (C), starch (D)\n  - Post-meal HEC optional (1-10 each)\n  - Notes optional text field\n- **GET /api/tracking/meal**: Retrieve entries\n  - By date: ?date=YYYY-MM-DD (returns all meals for that day)\n  - By date range: ?start=YYYY-MM-DD&end=YYYY-MM-DD (for calendar view)\n- **GET /api/tracking/meal/summary**: Monthly summary for calendar view\n  - Returns per-day compliance status for a month\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Create meal entry with ABCD checkboxes and optional HEC/notes\n- [ ] Update existing entry for same day/slot (upsert)\n- [ ] Retrieve all meals for a specific day\n- [ ] Retrieve meal data for a date range (calendar view)\n- [ ] Monthly summary returns per-day compliance status\n\n_Edge Cases:_\n- [ ] Out-of-order meal logging allowed (Meal 3 before Meal 1)\n- [ ] Meal logged without post-meal HEC accepted (HEC logged later)\n- [ ] Snack slot (5) always optional\n\n_Error Handling:_\n- [ ] Invalid meal_slot (0 or 6+) returns 400\n- [ ] Future date entries prevented\n- [ ] Invalid HEC scores return 400 with field errors\n\n_Performance:_\n- [ ] Daily retrieval < 100ms\n- [ ] Monthly summary < 200ms\n\n**Testing Requirements:**\n• Unit: Input validation (meal_slot range, date format, score ranges)\n• Integration: Upsert behavior per meal slot\n• Integration: Date range queries for calendar\n• Integration: Monthly summary aggregation\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.5, 7.4",
+  "activeForm": "Implementing meal tracking API",
+  "status": "completed",
+  "blocks": [
+    "14",
+    "15",
+    "16",
+    "22"
+  ],
+  "blockedBy": [
+    "2",
+    "7"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.5 Meal Tracker, 7.4 API",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Meal Tracker",
+    "task_uid": "metabolic-reboot:meals:api:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)",
+    "produces_for": [
+      "14",
+      "15",
+      "16"
+    ]
+  }
+}

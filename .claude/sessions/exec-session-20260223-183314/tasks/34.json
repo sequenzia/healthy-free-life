@@ -1,0 +1,23 @@
+{
+  "id": "34",
+  "subject": "Implement admin invitation API endpoints",
+  "description": "Build the admin-only API endpoints for sending and managing invitations.\n\n- **POST /api/admin/invitations**: Send invitations\n  - Request: { emails: string[], cohort_id?: UUID }\n  - Validate emails, check for duplicates against existing users/invitations\n  - Generate unique tokens, set 7-day expiry\n  - Send invitation emails via Resend\n  - Response: { sent: number, failed: number, invitations: [...] }\n  - Admin role required\n\n- **GET /api/admin/invitations**: List invitations\n  - Query params: ?status=pending|accepted|expired\n  - Returns paginated list with status filtering\n\n- **POST /api/admin/invitations/:id/resend**: Resend an expired invitation\n  - Generate new token, reset expiry\n  - Send new email\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Single and batch email invitations sent successfully\n- [ ] Unique tokens generated per invitation\n- [ ] Invitations expire after 7 days (configurable)\n- [ ] Invitation list filterable by status\n- [ ] Expired invitations can be resent\n\n_Edge Cases:_\n- [ ] Batch invite with already-registered email — skip and report\n- [ ] Batch invite with duplicate emails in same batch — deduplicate\n- [ ] Very large batch (100+ emails) handled without timeout\n\n_Error Handling:_\n- [ ] Invalid emails rejected with specific errors\n- [ ] Email delivery failure — invitation created but email_sent=false\n- [ ] Non-admin request returns 403\n\n**Testing Requirements:**\n• Unit: Email validation logic\n• Unit: Token generation uniqueness\n• Integration: Full invitation flow (create, send email, accept)\n• Integration: Batch processing with mixed valid/invalid\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.10 (US-018), 7.4",
+  "activeForm": "Implementing invitation API",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "2",
+    "7"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.10 Admin Dashboard, 7.4 API",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Admin Dashboard",
+    "task_uid": "metabolic-reboot:admin:invitation-api:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 4,
+    "spec_phase_name": "Admin Dashboard"
+  }
+}

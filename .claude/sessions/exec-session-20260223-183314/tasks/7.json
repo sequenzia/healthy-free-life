@@ -1,0 +1,35 @@
+{
+  "id": "7",
+  "subject": "Add auth middleware and role-based route protection",
+  "description": "Implement server-side middleware to protect routes and enforce role-based access control.\n\n- Create Next.js middleware that:\n  - Validates session on every request to protected routes\n  - Redirects unauthenticated users to sign-in page\n  - Checks user role for admin-only routes (/admin/*)\n  - Allows public routes (sign-in, registration, invitation acceptance)\n- Implement role-based authorization:\n  - User role: own tracking data, unlocked course content, own profile/preferences\n  - Admin role: all User permissions + manage users, content, cohort analytics, notifications\n- Add server-side helper functions for checking auth in API routes\n- Handle session expiry gracefully (redirect to sign-in with return URL)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Unauthenticated requests to protected routes redirect to sign-in\n- [ ] Authenticated users can access their own data routes\n- [ ] Admin routes return 403 for non-admin users\n- [ ] Public routes (sign-in, register) accessible without auth\n- [ ] Session expiry redirects to sign-in with return URL preserved\n\n_Edge Cases:_\n- [ ] Concurrent requests with expired session handled gracefully\n- [ ] Role change takes effect on next request\n\n_Error Handling:_\n- [ ] API routes return 401 for missing/invalid session\n- [ ] API routes return 403 for insufficient role\n\n**Testing Requirements:**\n• Unit: Route matching logic for protected/public routes\n• Integration: Middleware redirects unauthenticated requests\n• Integration: Role-based access control enforcement\n• Security: Session validation and token integrity\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 6.2",
+  "activeForm": "Adding auth middleware",
+  "status": "completed",
+  "blocks": [
+    "8",
+    "10",
+    "13",
+    "28",
+    "33",
+    "34"
+  ],
+  "blockedBy": [
+    "4"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "6.2 Security",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Invite-Only Authentication",
+    "task_uid": "metabolic-reboot:auth:middleware:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)",
+    "produces_for": [
+      "8",
+      "10",
+      "13",
+      "28"
+    ]
+  }
+}

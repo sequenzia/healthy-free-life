@@ -1,0 +1,24 @@
+{
+  "id": "20",
+  "subject": "Build AIM scenario display and modification guidance",
+  "description": "Create the UI components that display the detected AIM scenario and show scenario-specific modification steps from the AIM process.\n\n- Build scenario display component:\n  - Prominent scenario badge (Scenario 1/2/3/4 with color coding)\n  - Scenario label explaining the meaning\n  - Color coding: Scenario 1 = green, 2 = yellow, 3 = orange, 4 = red\n  - Show how many weeks user has been in current scenario\n- Build modification guidance system:\n  - Store AIM modification steps as structured data (not hardcoded)\n  - Each scenario has ordered modification steps (from course PDFs)\n  - Display steps in order for the detected scenario\n  - Users can mark which modification steps they've tried\n  - Track step completion per user\n- Display on user dashboard and after weekly assessment submission\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Scenario badge displays current scenario with correct color and label\n- [ ] Modification steps shown in correct order for each scenario\n- [ ] Users can mark steps as tried/completed\n- [ ] Step completion persists across sessions\n- [ ] Guidance appears automatically after weekly assessment\n\n_Edge Cases:_\n- [ ] No scenario detected yet (first week or missing data) — show onboarding message\n- [ ] Scenario changes week-to-week — update guidance accordingly\n\n_Error Handling:_\n- [ ] Missing modification content falls back to generic guidance\n\n**Testing Requirements:**\n• Component: Scenario badge renders correctly for all 4 scenarios\n• Component: Modification steps render in correct order\n• Integration: Step completion persists\n• Accessibility: Color is not sole indicator — paired with text/icon\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.6 (US-008)",
+  "activeForm": "Building scenario display and guidance",
+  "status": "completed",
+  "blocks": [
+    "21"
+  ],
+  "blockedBy": [
+    "19"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.6 AIM Scenario Detection",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Smart Insights",
+    "task_uid": "metabolic-reboot:aim:guidance-ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "31",
+  "subject": "Implement membership.io API sync for user access management",
+  "description": "Build server-side integration with the membership.io API (v2) to sync user access when users are invited or deactivated.\n\n- Create membership.io API client:\n  - Base URL: `app.searchie.io/api/v2/` (verify during implementation — may be `membership.io`)\n  - Authentication: Bearer token (API key from environment variable)\n  - Centralize base URL in config for easy migration if domain changes\n\n- Implement sync flows:\n  1. **On invitation acceptance**: POST /audience (create member) → POST /audience/{id}/hubs/attach (grant hub access)\n  2. **On user deactivation**: DELETE /audience/{id}/hubs/detach (revoke access)\n  3. **Content metadata retrieval**: GET /files (for admin CMS)\n\n- Error handling:\n  - Retry policy: 3 attempts with exponential backoff\n  - If API is down during invitation, queue the sync and retry via cron job\n  - Log all API interactions for debugging\n\n- Rate limiting awareness (if applicable)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] New user sync creates member and attaches hub on invitation acceptance\n- [ ] Deactivated user sync detaches hub\n- [ ] Content metadata retrievable for admin\n- [ ] API key configured via environment variable\n\n_Edge Cases:_\n- [ ] membership.io API down — queue sync, retry via cron\n- [ ] Duplicate member creation (already exists) — handle gracefully\n- [ ] API base URL change — configurable without code change\n\n_Error Handling:_\n- [ ] 3 retry attempts with exponential backoff\n- [ ] Failed sync queued for retry\n- [ ] All API errors logged with request/response details\n- [ ] 405 errors trigger URL check alert\n\n**Testing Requirements:**\n• Unit: API client methods with mocked responses\n• Unit: Retry logic and backoff calculation\n• Integration: Full sync flow (with test/sandbox if available)\n• Contract: API response schema validation\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 7.5, 7.7",
+  "activeForm": "Implementing membership.io sync",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "4",
+    "27"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "7.5 Integration Points",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Time-Gated Course Content",
+    "task_uid": "metabolic-reboot:course:membershipio-sync:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 3,
+    "spec_phase_name": "Content Delivery"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "29",
+  "subject": "Build course module list and detail views",
+  "description": "Create the course content pages with module list, detail views, and progress tracking UI.\n\n- Build course overview page:\n  - Modules grouped by phase (Prepare, Reboot)\n  - Course progress indicator (overall completion percentage bar)\n  - Module cards showing: title, description, status (locked/unlocked/viewed/completed)\n  - Locked modules show unlock date with lock icon\n  - Unlocked modules show \"Start\" or \"Continue\" badge\n  - Completed modules show checkmark\n\n- Build module detail page:\n  - Module title and description\n  - Content body rendered as rich text\n  - Video embed section (if video_embed_code present)\n  - Resource list with download links\n  - \"Mark as Complete\" button\n  - Next/previous module navigation\n\n- Progress tracking:\n  - Overall progress bar on course overview\n  - Per-module viewed/completed status\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Modules grouped by phase with correct sort order\n- [ ] Locked modules show title, description, and unlock date\n- [ ] Unlocked modules display full content\n- [ ] Video embeds render inline\n- [ ] Resources downloadable\n- [ ] \"Mark as Complete\" updates progress\n- [ ] Progress bar reflects accurate completion %\n\n_Edge Cases:_\n- [ ] No modules published — empty state with message\n- [ ] Module with only text content (no video) — renders cleanly\n- [ ] Module with only video (no text content) — renders cleanly\n\n_Error Handling:_\n- [ ] Video embed failure shows fallback message with direct link\n- [ ] Resource download failure shows error with retry\n\n**Testing Requirements:**\n• Component: Module card renders locked/unlocked/completed states\n• Component: Progress bar accuracy\n• E2E: Navigate to course, view module, mark complete\n• Accessibility: Content readable, video has fallback\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.8 (US-011, US-012)",
+  "activeForm": "Building course module views",
+  "status": "completed",
+  "blocks": [
+    "30"
+  ],
+  "blockedBy": [
+    "3",
+    "28"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "L",
+    "source_section": "5.8 Time-Gated Course Content",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Time-Gated Course Content",
+    "task_uid": "metabolic-reboot:course:ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 3,
+    "spec_phase_name": "Content Delivery"
+  }
+}

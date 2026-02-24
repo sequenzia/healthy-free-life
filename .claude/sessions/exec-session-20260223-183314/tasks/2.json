@@ -1,0 +1,39 @@
+{
+  "id": "2",
+  "subject": "Set up PostgreSQL database and ORM with core schema migrations",
+  "description": "Configure the database layer and create migrations for all Phase 1 entities.\n\n- Choose and configure ORM (Prisma or Drizzle — confirm with team)\n- Set up PostgreSQL connection with environment-based config\n- Create schema and migrations for Phase 1 entities:\n  - **User**: id (UUID), email (unique), name, role (user/admin), eating_plan (3_2_1/4_2_2/3_3), enrolled_at, status (invited/active/inactive), cohort_id (FK), created_at, updated_at\n  - **Invitation**: id (UUID), email, token (unique), invited_by (FK→User), status (pending/accepted/expired), expires_at, created_at\n  - **Cohort**: id (UUID), name, start_date, is_active, created_at\n  - **WeeklyAssessment**: id (UUID), user_id (FK), week_of (DATE), hunger/energy/cravings (1-10), total_hec (generated), sleep/mood/skin/digestion/pain/stress_management (1-10, nullable), total_vitality (generated), scenario (1-4, nullable), created_at, updated_at\n  - **BodyMeasurement**: id (UUID), user_id (FK), week_of (DATE), weight, bust, waist, hips, chest, upper_arm_left/right, thigh_left/right (all DECIMAL nullable), total_inches (generated), created_at, updated_at\n  - **MealEntry**: id (UUID), user_id (FK), date (DATE), meal_slot (1-5), protein/greens/fats/starch (boolean), hec_hunger/energy/cravings (1-10 nullable), notes (text), created_at, updated_at\n- Create all indexes per spec Section 7.3\n- Add unique constraints: (user_id, week_of) on assessments and measurements, (user_id, date, meal_slot) on meals\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] All 6 entities created with correct field types and constraints\n- [ ] Migrations run successfully against a clean database\n- [ ] Generated columns (total_hec, total_vitality, total_inches) compute correctly\n- [ ] All indexes created per spec\n- [ ] Unique constraints enforce correctly\n- [ ] Foreign key relationships work (User→Cohort, Invitation→User, etc.)\n\n_Edge Cases:_\n- [ ] Migrations are idempotent (can re-run safely)\n- [ ] UUID primary keys generate unique values\n\n_Error Handling:_\n- [ ] Unique constraint violations return clear errors\n- [ ] CHECK constraints (1-10 range, 1-5 meal_slot) reject invalid values\n\n**Testing Requirements:**\n• Unit: Schema validation for all field types and constraints\n• Integration: Migration execution against test database\n• Integration: CRUD operations on all entities\n• Integration: Unique constraint enforcement\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 7.3",
+  "activeForm": "Setting up database and ORM",
+  "status": "completed",
+  "blocks": [
+    "4",
+    "8",
+    "10",
+    "13",
+    "24",
+    "27",
+    "34",
+    "36"
+  ],
+  "blockedBy": [
+    "1"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "7.3 Data Models",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Infrastructure",
+    "task_uid": "metabolic-reboot:infra:database-setup:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)",
+    "produces_for": [
+      "4",
+      "8",
+      "10",
+      "13",
+      "24",
+      "27"
+    ]
+  }
+}

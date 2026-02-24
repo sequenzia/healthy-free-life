@@ -1,0 +1,23 @@
+{
+  "id": "35",
+  "subject": "Build admin individual user profile view",
+  "description": "Create the admin view for deep-diving into any user's complete tracking data and history.\n\n- Build admin user profile page:\n  - User info header: name, email, status, cohort, enrolled date\n  - Current AIM scenario badge\n  - Reuse dashboard chart components from task #23:\n    - HEC trend line chart\n    - Body measurements chart\n    - Vitality radar chart\n    - Meal compliance calendar\n  - Complete tracking timeline (all entries chronologically)\n  - Meal compliance rate and tracking streak\n\n- Build admin actions on user profile:\n  - Send direct notification (in-app or email) to specific user\n  - View/edit user status\n  - View user's course progress\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Admin can view any user's complete tracking history\n- [ ] All dashboard charts render for selected user's data\n- [ ] Current AIM scenario displayed\n- [ ] Tracking timeline shows all entries\n- [ ] Admin can send notification to specific user\n- [ ] Admin can view user's course progress\n\n_Edge Cases:_\n- [ ] User with no tracking data — show empty states\n- [ ] Deactivated user — data still viewable\n\n_Error Handling:_\n- [ ] Non-existent user returns 404\n- [ ] Non-admin access returns 403\n\n**Testing Requirements:**\n• Component: Profile renders with user data and charts\n• Integration: Data loads correctly for any user\n• E2E: Admin navigates to user profile, views data, sends notification\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.10 (US-015)",
+  "activeForm": "Building admin user profile view",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "3",
+    "23"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "L",
+    "source_section": "5.10 Admin Dashboard",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Admin Dashboard",
+    "task_uid": "metabolic-reboot:admin:user-profile:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 4,
+    "spec_phase_name": "Admin Dashboard"
+  }
+}

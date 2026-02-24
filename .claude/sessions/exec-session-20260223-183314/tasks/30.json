@@ -1,0 +1,22 @@
+{
+  "id": "30",
+  "subject": "Implement membership.io video embedding with domain restriction",
+  "description": "Build the video embedding component for membership.io content with responsive design and error handling.\n\n- Build responsive iframe embed component:\n  - Accept video_embed_code (HTML iframe string from membership.io)\n  - Render in a responsive container that maintains aspect ratio\n  - Support various embed sizes (16:9 standard)\n  - Domain restriction configured on membership.io side (Privacy → \"Domain Embed\")\n- Configure approved domain on membership.io for iframe embedding\n- Implement error handling:\n  - Detect iframe load failure\n  - Show fallback message: \"Video unavailable. Please try refreshing the page.\"\n  - Include direct link to membership.io content as fallback\n- Responsive behavior:\n  - Full-width on mobile\n  - Centered with max-width on desktop\n  - No horizontal scroll\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Video embeds play inline without leaving the app\n- [ ] Embed sizing responsive across mobile, tablet, desktop\n- [ ] Maintains 16:9 aspect ratio\n- [ ] Domain restriction configured on membership.io\n\n_Edge Cases:_\n- [ ] Embed code contains unexpected HTML — sanitize\n- [ ] membership.io iframe slow to load — show loading skeleton\n- [ ] User's browser blocks iframe — show fallback\n\n_Error Handling:_\n- [ ] Failed load shows \"Video unavailable\" with direct link\n- [ ] Missing embed code — hide video section entirely\n\n**Testing Requirements:**\n• Component: Iframe renders with correct dimensions\n• Component: Fallback message displays on error\n• E2E: Video embed loads on module detail page\n• Accessibility: Video section has descriptive label\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.8 (US-012), 7.5",
+  "activeForm": "Implementing video embedding",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "29"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.8 Course Content, 7.5 Integrations",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Time-Gated Course Content",
+    "task_uid": "metabolic-reboot:course:video-embed:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 3,
+    "spec_phase_name": "Content Delivery"
+  }
+}

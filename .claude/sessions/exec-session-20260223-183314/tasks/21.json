@@ -1,0 +1,22 @@
+{
+  "id": "21",
+  "subject": "Build interactive AIM decision tree UI",
+  "description": "Create a guided step-by-step AIM investigation flow that walks users through the Assess-Investigate-Modify process.\n\n- Build multi-step wizard/flow:\n  - Step-by-step questions about the user's week\n  - Branching logic based on answers (HEC status → body changes → scenario)\n  - Visual progress indicator through the tree\n  - At each node, explain the reasoning in user-friendly language\n- Decision tree leads to one of the 4 scenarios with explanations\n- Display ordered modification steps for the determined scenario\n- Users can mark which modification steps they've tried\n- Decision tree accessible independently from automated detection (manual investigation)\n- Mobile-friendly step-by-step layout\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Guided flow asks step-by-step questions about the week\n- [ ] Tree correctly leads to all 4 possible scenarios\n- [ ] Explanations provided at each decision point\n- [ ] Modification steps presented in order at the end\n- [ ] Users can mark tried modification steps\n- [ ] Accessible independently from automated detection\n\n_Edge Cases:_\n- [ ] User can restart the tree at any point\n- [ ] User can go back to previous steps\n- [ ] Mobile layout handles multi-step flow gracefully\n\n_Error Handling:_\n- [ ] Incomplete tree traversal saves progress\n\n**Testing Requirements:**\n• Component: All decision paths reachable and lead to correct scenario\n• E2E: Walk through tree to each of 4 scenarios\n• Accessibility: Keyboard navigation through steps, ARIA labels\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.6 (US-009)",
+  "activeForm": "Building AIM decision tree",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "20"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "L",
+    "source_section": "5.6 AIM Scenario Detection",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Smart Insights",
+    "task_uid": "metabolic-reboot:aim:decision-tree:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications"
+  }
+}

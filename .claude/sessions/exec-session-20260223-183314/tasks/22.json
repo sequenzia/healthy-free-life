@@ -1,0 +1,29 @@
+{
+  "id": "22",
+  "subject": "Implement dashboard data aggregation API endpoint",
+  "description": "Build the API endpoint that aggregates all tracking data for the user dashboard.\n\n- **GET /api/tracking/dashboard**: Return aggregated dashboard data\n  - Query params: ?weeks=N (default 12)\n  - Response includes:\n    - `current_scenario`: { number, label, weeks_in_scenario }\n    - `latest_assessment`: Full latest WeeklyAssessment\n    - `hec_trend`: Array of { week_of, total_hec } for trend chart\n    - `measurement_trend`: Array of { week_of, weight, total_inches } for charts\n    - `vitality_latest`: { sleep, mood, skin, digestion, pain, stress_management }\n    - `meal_compliance`: { this_week: float, last_week: float }\n  - Efficient queries — avoid N+1, use aggregation\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Returns current scenario with weeks_in_scenario count\n- [ ] HEC trend returns data for requested week range\n- [ ] Measurement trend returns weight + total_inches series\n- [ ] Vitality latest returns most recent 6-category scores\n- [ ] Meal compliance returns current and previous week percentages\n- [ ] Only returns data for the authenticated user\n\n_Edge Cases:_\n- [ ] New user (no data) returns empty/null fields gracefully\n- [ ] Partial data (HEC but no measurements) returns available data\n- [ ] Large week range (52 weeks) still performs well\n\n_Error Handling:_\n- [ ] Unauthenticated request returns 401\n- [ ] Invalid weeks parameter returns 400\n\n_Performance:_\n- [ ] Response < 500ms with 12 weeks of data\n- [ ] Response < 1s with 52 weeks of data\n\n**Testing Requirements:**\n• Unit: Aggregation logic correctness\n• Integration: Dashboard query with seeded test data\n• Performance: Response time with 12 and 52 weeks of data\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 7.4",
+  "activeForm": "Implementing dashboard API",
+  "status": "completed",
+  "blocks": [
+    "23"
+  ],
+  "blockedBy": [
+    "8",
+    "10",
+    "13"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "7.4 API Specifications",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Dashboard Visualization",
+    "task_uid": "metabolic-reboot:dashboard:api:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications",
+    "produces_for": [
+      "23"
+    ]
+  }
+}

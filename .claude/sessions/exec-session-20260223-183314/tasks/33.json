@@ -1,0 +1,23 @@
+{
+  "id": "33",
+  "subject": "Build admin user management interface",
+  "description": "Create the admin user management page for inviting, viewing, and managing platform users.\n\n- Build user list view:\n  - Searchable/filterable table of all users\n  - Columns: name, email, status (invited/active/inactive), cohort, enrolled date, last activity\n  - Filter by: status, cohort\n  - Sort by: name, enrolled date, last activity\n  - Pagination for large user lists\n\n- Build invite functionality:\n  - Single invite: email input + cohort selector + send button\n  - Batch invite: textarea for multiple emails (one per line or comma-separated) + cohort selector\n  - Display sent/failed/duplicate results after batch\n\n- Build user status management:\n  - Deactivate user (revokes access, preserves data)\n  - Reactivate user (restores access)\n  - Assign/change cohort\n\n- Build invitation management:\n  - View pending, accepted, expired invitations\n  - Resend expired invitations\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Admin can search and browse all enrolled users\n- [ ] Admin can invite single user by email\n- [ ] Admin can batch invite multiple users\n- [ ] Admin can deactivate/reactivate user accounts\n- [ ] Admin can assign users to cohorts\n- [ ] Pending/accepted/expired invitations viewable\n\n_Edge Cases:_\n- [ ] Batch invite with mix of valid/invalid emails — process valid, report invalid\n- [ ] Invite email already registered — show \"already registered\" error\n- [ ] Deactivated user data preserved but access revoked\n\n_Error Handling:_\n- [ ] Batch invite failure report (X of Y sent, failures listed)\n- [ ] Email service down — queue invites for retry\n\n**Testing Requirements:**\n• Component: User table renders with filtering and sorting\n• Integration: Single and batch invite flows\n• Integration: User status transitions (active ↔ inactive)\n• E2E: Full user lifecycle (invite → active → deactivated)\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.10 (US-018)",
+  "activeForm": "Building admin user management",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "3",
+    "7"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "L",
+    "source_section": "5.10 Admin Dashboard",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Admin Dashboard",
+    "task_uid": "metabolic-reboot:admin:user-management:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 4,
+    "spec_phase_name": "Admin Dashboard"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "15",
+  "subject": "Build daily meal tracker view with ABCD checkbox grid and post-meal HEC",
+  "description": "Create the daily meal tracking UI with checkbox grid, HEC ratings, and eating plan adaptation.\n\n- Build daily view with meal slots adapted to the user's eating plan:\n  - 3:2:1: Meal 1, Meal 2, Meal 3, Snack\n  - 4:2:2: Meal 1, Meal 2, Meal 3, Meal 4, Snack (optional)\n  - 3:3: Meal 1, Meal 2, Meal 3, Snack\n- Each meal slot displays:\n  - ABCD checkbox grid: A (Protein 30+g), B (Greens/fiber), C (Fats), D (Starch)\n  - Visual indicator of which components are expected per plan rules\n  - Post-meal HEC rating (H, E, C each 1-10) — logged 2-3 hours after eating\n- Implement Quick mode vs Detailed mode toggle:\n  - Quick: checkboxes only\n  - Detailed: checkboxes + expandable text notes field per meal\n- Eating plan selector (3:2:1, 4:2:2, 3:3) — adapts meal structure\n- Day navigation (date picker, prev/next day arrows)\n- Daily compliance summary showing how well user followed their plan\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Meal slots adapt to selected eating plan\n- [ ] ABCD checkboxes save per meal\n- [ ] Post-meal HEC rating (1-10 each) saves per meal\n- [ ] Quick/Detailed mode toggle works\n- [ ] Notes field available in Detailed mode\n- [ ] Day navigation allows viewing/editing past days\n- [ ] Daily compliance summary displays\n\n_Edge Cases:_\n- [ ] Meal logged without HEC shows gentle reminder\n- [ ] Out-of-order meal entry allowed\n- [ ] Plan change takes effect from today forward, preserves historical context\n\n_Error Handling:_\n- [ ] Save failure preserves unsaved form state\n- [ ] Offline/network error handled gracefully\n\n**Testing Requirements:**\n• Component: Meal slots render correctly for each plan variant\n• Component: Quick/Detailed mode toggle\n• E2E: Log a full day of meals with HEC and notes\n• Accessibility: Checkbox grid keyboard accessible, proper labels\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.5 (US-006, US-007)",
+  "activeForm": "Building meal tracker UI",
+  "status": "completed",
+  "blocks": [
+    "18"
+  ],
+  "blockedBy": [
+    "3",
+    "13",
+    "14"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "L",
+    "source_section": "5.5 Meal Tracker",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Meal Tracker",
+    "task_uid": "metabolic-reboot:meals:daily-ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

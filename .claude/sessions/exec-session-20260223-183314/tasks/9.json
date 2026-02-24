@@ -1,0 +1,25 @@
+{
+  "id": "9",
+  "subject": "Build weekly HEC tracker UI with entry form and trend chart",
+  "description": "Create the HEC tracker page with entry form, status indicator, history view, and Recharts trend chart.\n\n- Build HEC entry form:\n  - Slider or number stepper inputs for Hunger (1-10), Energy (1-10), Cravings (1-10)\n  - Scale labels (e.g., Hunger: 1=\"Starving all the time\" → 10=\"Slight hunger before meals\")\n  - Auto-calculated total HEC with visual status indicator\n  - Status badge: <15 red \"Out of Check\", 15-20 yellow \"Good\", 20+ green \"Great\"\n  - Week selector (current week default, can navigate to past weeks)\n  - Save/update functionality\n- Build HEC history view:\n  - Table or card list of past weeks with scores and totals\n  - Edit capability for past entries\n- Build HEC trend line chart (Recharts):\n  - X-axis: weeks, Y-axis: total HEC score\n  - Threshold reference lines at 15 and 20\n  - Responsive sizing\n  - Accessible color palette (colorblind-friendly)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] User can rate H, E, C on 1-10 scales\n- [ ] Total HEC auto-calculates and displays status\n- [ ] Entries save and appear in history\n- [ ] Past weeks can be edited/backfilled\n- [ ] Trend chart shows score progression with threshold lines\n\n_Edge Cases:_\n- [ ] First week (no history) shows encouraging onboarding message\n- [ ] Editing past entry updates trend chart immediately\n- [ ] Cannot submit for future weeks\n\n_Error Handling:_\n- [ ] Save failure shows retry option\n- [ ] Network error preserves form state\n\n**Testing Requirements:**\n• Component: Form renders with correct inputs and labels\n• Component: Status indicator displays correct color/label for score ranges\n• E2E: Enter HEC scores, save, verify history and chart\n• Accessibility: Slider/stepper keyboard accessible, ARIA labels\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.2 (US-003)",
+  "activeForm": "Building HEC tracker UI",
+  "status": "completed",
+  "blocks": [
+    "18"
+  ],
+  "blockedBy": [
+    "3",
+    "8"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "L",
+    "source_section": "5.2 Weekly HEC Tracker",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Weekly HEC Tracker",
+    "task_uid": "metabolic-reboot:hec:ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "38",
+  "subject": "Build admin course content management interface",
+  "description": "Create the admin CMS for managing course modules and resources without developer intervention.\n\n- Build module management:\n  - List all modules with phase grouping and sort order\n  - Create new module: title, description, phase (prepare/reboot), unlock_day_offset, sort_order\n  - Edit existing module: all fields including content_body (rich text editor)\n  - Delete module (with confirmation dialog)\n  - Drag-and-drop reorder modules within phases\n  - Toggle published/unpublished status\n  - Preview module as user would see it\n\n- Build video embed management:\n  - Add/edit/remove video_embed_code per module\n  - Preview iframe rendering\n\n- Build resource management:\n  - Upload PDF resources to module\n  - Reorder resources\n  - Remove resources (with confirmation)\n  - Show file type and size\n\n- Build preview functionality:\n  - Preview changes before publishing\n  - Show how module appears to users (with time-gate simulation)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Admin can create, edit, and delete course modules\n- [ ] Admin can set module unlock timing (day offset)\n- [ ] Admin can add/remove video embed codes\n- [ ] Admin can upload and attach PDF resources\n- [ ] Admin can reorder modules via drag-and-drop\n- [ ] Published/unpublished toggle works\n- [ ] Preview shows user-facing view\n- [ ] Changes reflect immediately for users\n\n_Edge Cases:_\n- [ ] Deleting module with existing user progress — confirm and cascade\n- [ ] Reordering modules in a phase with 10+ items\n- [ ] Large content_body (10,000+ characters) handled by rich text editor\n\n_Error Handling:_\n- [ ] Unsaved changes warning on navigation away\n- [ ] Upload failure shows clear error\n- [ ] Concurrent admin edits handled (last write wins with warning)\n\n**Testing Requirements:**\n• Component: Module CRUD forms render correctly\n• Component: Drag-and-drop reorder\n• Integration: Full module lifecycle (create → edit → publish → delete)\n• E2E: Admin creates module, adds video + resources, publishes, user sees it\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.10 (US-017)",
+  "activeForm": "Building content management interface",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "3",
+    "27",
+    "28"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "XL",
+    "source_section": "5.10 Admin Dashboard",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Admin Dashboard",
+    "task_uid": "metabolic-reboot:admin:content-cms:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 4,
+    "spec_phase_name": "Admin Dashboard"
+  }
+}

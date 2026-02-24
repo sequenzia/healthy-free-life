@@ -1,0 +1,31 @@
+{
+  "id": "10",
+  "subject": "Implement body measurement API endpoints",
+  "description": "Build API endpoints for creating, updating, and retrieving body measurements.\n\n- **POST /api/tracking/body-measurement**: Create or update (upsert on user_id + week_of)\n  - Request: { week_of, weight?, bust?, waist?, hips?, chest?, upper_arm_left?, upper_arm_right?, thigh_left?, thigh_right? }\n  - All measurement fields nullable (partial entries allowed)\n  - Compute total_inches from all non-null measurements (bust + waist + hips + chest + arms + thighs)\n  - Compute change_from_previous by comparing to previous week's entry\n  - week_of must be a Monday date\n- **GET /api/tracking/body-measurement**: Retrieve history\n  - Query params: ?weeks=N (default 12)\n  - Returns array with computed totals and week-over-week changes\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Create new measurement entry with any combination of fields\n- [ ] Update existing entry for same week (upsert)\n- [ ] Total inches calculated from available measurements\n- [ ] Week-over-week change computed (gained/lost per area)\n- [ ] History returns entries in descending order with changes\n\n_Edge Cases:_\n- [ ] Partial entry (only weight + bust/waist/hips) calculates total from available\n- [ ] Zero value rejected (\"Please enter a valid measurement\")\n- [ ] Unrealistic values (>500) trigger soft warning but allow save\n- [ ] First entry has no \"change\" data\n\n_Error Handling:_\n- [ ] Invalid measurement values return 400 with field-specific errors\n- [ ] Unauthenticated request returns 401\n\n_Performance:_\n- [ ] API response < 200ms (P50)\n\n**Testing Requirements:**\n• Unit: Total inches calculation with partial data\n• Unit: Week-over-week change computation\n• Unit: Validation (zero, unrealistic values)\n• Integration: Upsert behavior and history retrieval\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.3, 7.4",
+  "activeForm": "Implementing measurement API",
+  "status": "completed",
+  "blocks": [
+    "11",
+    "19",
+    "22"
+  ],
+  "blockedBy": [
+    "2",
+    "7"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "M",
+    "source_section": "5.3 Body Measurements, 7.4 API",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Body Measurements Tracker",
+    "task_uid": "metabolic-reboot:measurements:api:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)",
+    "produces_for": [
+      "11",
+      "19"
+    ]
+  }
+}

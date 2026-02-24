@@ -1,0 +1,25 @@
+{
+  "id": "26",
+  "subject": "Implement scheduled notification cron jobs and coach alerts",
+  "description": "Build Vercel Cron Jobs for automated notifications and coach alert generation.\n\nScheduled jobs per spec Section 11.4:\n\n1. **Weekly tracking reminders** (Monday 8:00 AM):\n   - Find users who haven't logged this week's assessment\n   - Send email reminder via Resend\n   - Create in-app notification\n\n2. **Inactive user alerts** (Daily 6:00 AM):\n   - Find users with 7+ days of no tracking data\n   - Create coach alert notification\n   - Optionally email coach\n\n3. **HEC decline alerts** (Weekly, after assessment window):\n   - Find users with 3+ consecutive weeks of declining HEC\n   - Create coach alert notification\n   - Find users in same non-ideal scenario for 3+ consecutive weeks\n   - Create coach alert notification\n\n4. **Invitation expiration** (Daily midnight):\n   - Mark pending invitations past expiry as 'expired'\n\n5. **Module unlock notifications** (Daily midnight):\n   - Check for modules that should unlock based on enrollment date\n   - Send notification to users with newly available content\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Weekly tracking reminders sent to non-compliant users\n- [ ] Inactive user alerts created for 7+ day gaps\n- [ ] Declining HEC alerts created for 3+ week trends\n- [ ] Expired invitations marked automatically\n- [ ] Module unlock notifications sent when content becomes available\n- [ ] Coach receives alerts in admin dashboard and optionally via email\n\n_Edge Cases:_\n- [ ] User who just logged doesn't get reminder\n- [ ] Deactivated users excluded from all reminders\n- [ ] Cron job idempotent (safe to re-run)\n\n_Error Handling:_\n- [ ] Email delivery failure doesn't block other notifications\n- [ ] Cron job failure logged with details\n- [ ] Partial completion tracked (some sent, some failed)\n\n**Testing Requirements:**\n• Unit: User selection logic for each alert type\n• Unit: HEC decline detection (3+ consecutive weeks)\n• Integration: Cron job execution with test data\n• Integration: Email delivery triggered correctly\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.9 (US-014), 11.4",
+  "activeForm": "Implementing cron jobs and alerts",
+  "status": "completed",
+  "blocks": [
+    "39"
+  ],
+  "blockedBy": [
+    "19",
+    "24"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.9 Notification System, 11.4 Scheduled Jobs",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Notification System",
+    "task_uid": "metabolic-reboot:notifications:cron-alerts:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications"
+  }
+}

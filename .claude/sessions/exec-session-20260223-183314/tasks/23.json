@@ -1,0 +1,26 @@
+{
+  "id": "23",
+  "subject": "Build user dashboard with health trend visualizations",
+  "description": "Create the main user dashboard page with all health trend charts and summary cards.\n\nBuild using Recharts with responsive design and accessible color palettes:\n\n1. **HEC Trend Line Chart**: Weekly totals over time, threshold reference lines at 15 and 20\n2. **Body Measurements Chart**: Weight + total inches over time (dual axis)\n3. **Vitality Radar Chart**: Current week's 6 categories as spider chart\n4. **Vitality Trend Line**: Total vitality score over time\n5. **Meal Compliance Calendar**: Monthly view with color-coded days (compact version)\n6. **AIM Scenario Badge**: Current scenario with color coding (reuse from task 20)\n7. **Week-over-Week Summary Card**: Key changes from last week (HEC, weight, inches, compliance)\n8. **Date Range Filter**: All charts support date range filtering\n\nDesign considerations:\n- Responsive: charts resize for mobile without losing readability\n- Accessible: color palettes distinguishable by colorblind users, text-based summaries for screen readers\n- Performance: lazy-load charts below the fold\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] All 7 visualization components render with real data\n- [ ] HEC chart shows threshold lines at 15 and 20\n- [ ] Measurement chart shows weight and total inches trends\n- [ ] Vitality radar shows 6 axes for current week\n- [ ] Compliance calendar shows color-coded days\n- [ ] Scenario badge shows current scenario\n- [ ] Summary card shows key week-over-week changes\n- [ ] Date range filter updates all charts\n\n_Edge Cases:_\n- [ ] New user (no data) shows helpful empty states\n- [ ] Single data point renders gracefully (no chart crash)\n\n_Error Handling:_\n- [ ] Chart data loading failure shows error with retry\n- [ ] Individual chart failure doesn't crash entire dashboard\n\n_Performance:_\n- [ ] Dashboard loads in < 3s with 12 weeks of data\n\n**Testing Requirements:**\n• Component: Each chart renders with sample data\n• Component: Empty states render correctly\n• E2E: Dashboard loads and displays charts\n• Accessibility: Text summaries for screen readers, colorblind-friendly palettes\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.7 (US-010)",
+  "activeForm": "Building user dashboard",
+  "status": "completed",
+  "blocks": [
+    "35"
+  ],
+  "blockedBy": [
+    "3",
+    "19",
+    "22"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "L",
+    "source_section": "5.7 Dashboard Visualization",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Dashboard Visualization",
+    "task_uid": "metabolic-reboot:dashboard:ui:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "4",
+  "subject": "Configure Auth.js with PostgreSQL adapter and multi-method sign-in",
+  "description": "Set up Auth.js (NextAuth v5) with all three authentication methods and PostgreSQL session storage.\n\n- Install and configure Auth.js (NextAuth v5) with PostgreSQL adapter\n- Configure three auth providers:\n  - **Email/Password**: bcrypt hashing, credential validation\n  - **Magic Link**: Email provider with Resend for delivery, signed one-time tokens\n  - **Google OAuth**: Client ID/Secret, restricted to registered emails\n- Implement custom `signIn` callback to validate user exists in users/invitations table\n- Configure session management:\n  - Session-based auth (not JWT)\n  - 30-day inactivity timeout\n  - Persist across browser tabs and page refresh\n- Set up secure cookie configuration\n- Add CSRF protection (Auth.js built-in)\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Email/password authentication works end-to-end\n- [ ] Magic link sends email and authenticates on click\n- [ ] Google OAuth redirects and authenticates correctly\n- [ ] Google sign-in only works if email matches a registered/invited account\n- [ ] Session persists across tabs and survives page refresh\n- [ ] Session expires after 30 days of inactivity\n\n_Edge Cases:_\n- [ ] Google email that doesn't match invitation shows clear error\n- [ ] Magic link used twice shows \"already used\" error\n- [ ] Concurrent sessions from multiple devices work correctly\n\n_Error Handling:_\n- [ ] Invalid credentials return \"Invalid email or password\"\n- [ ] Account locked after 5 failed attempts for 15 minutes\n- [ ] Email service failure falls back gracefully with user message\n\n**Testing Requirements:**\n• Unit: Password hashing and verification\n• Unit: Token generation and validation\n• Integration: Sign-in callback validation logic\n• Integration: Session persistence and expiry\n• Security: Account lockout after failed attempts\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.1, 6.2",
+  "activeForm": "Configuring Auth.js authentication",
+  "status": "completed",
+  "blocks": [
+    "5",
+    "6",
+    "7",
+    "17",
+    "31"
+  ],
+  "blockedBy": [
+    "1",
+    "2"
+  ],
+  "metadata": {
+    "priority": "critical",
+    "complexity": "L",
+    "source_section": "5.1 Authentication, 6.2 Security",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Invite-Only Authentication",
+    "task_uid": "metabolic-reboot:auth:authjs-config:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 1,
+    "spec_phase_name": "Foundation & Trackers (MVP)",
+    "produces_for": [
+      "5",
+      "6",
+      "7"
+    ]
+  }
+}

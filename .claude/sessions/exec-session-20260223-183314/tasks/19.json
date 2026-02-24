@@ -1,0 +1,32 @@
+{
+  "id": "19",
+  "subject": "Implement AIM scenario detection logic",
+  "description": "Build the business logic that automatically classifies users into one of 4 AIM scenarios after each weekly assessment.\n\nScenario detection rules:\n```\nhec_in_check = total_hec >= 15\nlosing = (current_total_inches < previous_total_inches) OR (current_weight < previous_weight)\n\nScenario 1: hec_in_check AND losing        → \"HEC in check. Losing inches/weight.\" (ideal)\nScenario 2: hec_in_check AND NOT losing     → \"HEC in check. NOT losing inches/weight.\"\nScenario 3: NOT hec_in_check AND losing     → \"HEC NOT in check. Losing inches/weight.\" (dieter's trap)\nScenario 4: NOT hec_in_check AND NOT losing → \"HEC NOT in check. NOT losing inches/weight.\" (worst case)\n```\n\n- Run detection after each weekly assessment submission\n- Compare current week to previous week for \"losing\" determination\n- Store detected scenario on the WeeklyAssessment record\n- Track consecutive weeks in non-ideal scenarios (2, 3, or 4)\n- Trigger coach notification if same non-ideal scenario for 3+ consecutive weeks\n- First 4 weeks (Prepare phase): note that weight/inches expectations don't apply yet\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Correct scenario detected for all 4 combinations\n- [ ] Scenario stored on WeeklyAssessment after submission\n- [ ] \"Losing\" determined by comparing to previous week (inches OR weight)\n- [ ] Consecutive non-ideal scenario count tracked\n- [ ] 3+ consecutive non-ideal weeks triggers coach notification flag\n\n_Edge Cases:_\n- [ ] First assessment (no previous week) — cannot determine \"losing\", default to noting this\n- [ ] Missing body measurements for a week — cannot determine \"losing\" from inches\n- [ ] Prepare phase (first 4 weeks) — scenario detection notes no weight/inches expectations\n- [ ] Equal weight/inches week-over-week — counts as \"not losing\"\n\n_Error Handling:_\n- [ ] Gracefully handle missing previous week data\n- [ ] Incomplete assessment (HEC only, no measurements) still classifies HEC status\n\n**Testing Requirements:**\n• Unit: Scenario classification for all 4 combinations with sample data\n• Unit: Consecutive scenario counting logic\n• Unit: Edge cases (first week, missing data, prepare phase)\n• Integration: Detection runs after assessment save and stores result\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.6 (US-008)",
+  "activeForm": "Implementing AIM scenario detection",
+  "status": "completed",
+  "blocks": [
+    "20",
+    "23",
+    "26",
+    "36"
+  ],
+  "blockedBy": [
+    "8",
+    "10"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.6 AIM Scenario Detection",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Smart Insights",
+    "task_uid": "metabolic-reboot:aim:detection-logic:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 2,
+    "spec_phase_name": "Smart Insights & Notifications",
+    "produces_for": [
+      "20",
+      "23"
+    ]
+  }
+}

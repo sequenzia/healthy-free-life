@@ -1,0 +1,29 @@
+{
+  "id": "28",
+  "subject": "Implement course module API endpoints with time-gating logic",
+  "description": "Build API endpoints for course module access with enrollment-based time-gating.\n\n- **GET /api/course/modules**: List all modules with unlock status\n  - Returns modules grouped by phase (prepare, reboot) and sorted by sort_order\n  - Each module includes: title, description, phase, is_unlocked, unlock_date\n  - Unlock logic: module unlocks when (user.enrolled_at + unlock_day_offset) <= today\n  - Locked modules: show title and unlock date, hide content/video/resources\n  - Only published modules (is_published = true) visible to users\n\n- **GET /api/course/modules/:id**: Get module detail\n  - Returns full content (content_body, video_embed_code, resources) ONLY if unlocked\n  - Returns 403 if module is locked\n  - Track view: set viewed_at on UserModuleProgress if first view\n\n- **POST /api/course/modules/:id/progress**: Mark module complete\n  - Set completed_at on UserModuleProgress\n\n- **GET /api/course/progress**: Get overall course progress\n  - Returns: total_modules, viewed, completed, completion_percentage\n\n**Acceptance Criteria:**\n\n_Functional:_\n- [ ] Module list returns correct unlock status based on enrollment date\n- [ ] Locked modules show title/description but hide content\n- [ ] Unlocked module detail returns full content and resources\n- [ ] First view sets viewed_at automatically\n- [ ] Mark complete sets completed_at\n- [ ] Progress endpoint returns accurate completion percentage\n\n_Edge Cases:_\n- [ ] User enrolled today — only day-0 modules unlocked\n- [ ] Unpublished modules hidden from users (visible to admin)\n- [ ] Module with no video_embed_code — content_body only\n\n_Error Handling:_\n- [ ] Locked module access returns 403 with unlock date\n- [ ] Non-existent module returns 404\n- [ ] Unauthenticated request returns 401\n\n**Testing Requirements:**\n• Unit: Time-gating logic with various enrollment dates\n• Integration: Module listing with unlock status\n• Integration: Progress tracking accuracy\n\nSource: internal/specs/metabolic-reboot-SPEC.md Section 5.8 (US-011)",
+  "activeForm": "Implementing course module API",
+  "status": "completed",
+  "blocks": [
+    "29",
+    "38"
+  ],
+  "blockedBy": [
+    "7",
+    "27"
+  ],
+  "metadata": {
+    "priority": "high",
+    "complexity": "M",
+    "source_section": "5.8 Time-Gated Course Content",
+    "spec_path": "internal/specs/metabolic-reboot-SPEC.md",
+    "feature_name": "Time-Gated Course Content",
+    "task_uid": "metabolic-reboot:course:api:001",
+    "task_group": "metabolic-reboot",
+    "spec_phase": 3,
+    "spec_phase_name": "Content Delivery",
+    "produces_for": [
+      "29"
+    ]
+  }
+}
