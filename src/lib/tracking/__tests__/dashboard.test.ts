@@ -30,8 +30,7 @@ const chainMethods = {
     return mockLimit.mockReturnValueOnce([])();
   },
   groupBy: (...args: unknown[]) => {
-    mockGroupBy(...args);
-    return [];
+    return mockGroupBy(...args);
   },
 };
 
@@ -82,5 +81,34 @@ describe("getDashboardData", () => {
       this_week: null,
       last_week: null,
     });
+  });
+
+  // Regression: fetchMealCompliance uses positional GROUP BY (sql`1`)
+  // to avoid duplicate parameter indices that cause a PostgreSQL error.
+  // See: duplicate sql`` template tags in SELECT and GROUP BY produce
+  // different $N param indices, which PostgreSQL cannot structurally match.
+  it("processes meal compliance from grouped query results", async () => {
+    mockLimit.mockReturnValue([]);
+    mockGroupBy.mockReturnValueOnce([
+      { period: "this_week", totalMeals: 10, compliantMeals: 8 },
+      { period: "last_week", totalMeals: 12, compliantMeals: 9 },
+    ]);
+
+    const result = await getDashboardData("user-1", 12);
+
+    expect(result.meal_compliance.this_week).toBe(0.8);
+    expect(result.meal_compliance.last_week).toBe(0.75);
+  });
+
+  it("handles partial meal compliance (only current week)", async () => {
+    mockLimit.mockReturnValue([]);
+    mockGroupBy.mockReturnValueOnce([
+      { period: "this_week", totalMeals: 5, compliantMeals: 4 },
+    ]);
+
+    const result = await getDashboardData("user-1", 12);
+
+    expect(result.meal_compliance.this_week).toBe(0.8);
+    expect(result.meal_compliance.last_week).toBeNull();
   });
 });

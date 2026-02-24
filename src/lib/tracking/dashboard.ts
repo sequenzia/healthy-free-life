@@ -296,10 +296,7 @@ async function fetchMealCompliance(userId: string): Promise<MealCompliance> {
         between(mealEntries.date, lastWeekStart, thisWeekEnd),
       ),
     )
-    .groupBy(sql`CASE
-      WHEN ${mealEntries.date} >= ${thisWeekStart} AND ${mealEntries.date} <= ${thisWeekEnd} THEN 'this_week'
-      WHEN ${mealEntries.date} >= ${lastWeekStart} AND ${mealEntries.date} <= ${lastWeekEnd} THEN 'last_week'
-    END`);
+    .groupBy(sql`1`);
 
   let thisWeekCompliance: number | null = null;
   let lastWeekCompliance: number | null = null;
