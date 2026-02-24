@@ -17,7 +17,7 @@ import {
   getTotalQuestionSteps,
   type DecisionTreeNode,
 } from "@/lib/aim/decision-tree";
-import { SCENARIO_LABELS } from "@/lib/tracking/aim-detection";
+import { SCENARIO_LABELS } from "@/lib/tracking/aim-constants";
 import { ScenarioBadge } from "./scenario-badge";
 import { ModificationStepsList, type StepItem } from "./modification-steps-list";
 

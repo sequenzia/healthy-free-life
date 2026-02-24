@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import NextAuth from "next-auth";
+import { authConfig } from "@/auth.config";
 import {
   isPublicRoute,
   isAdminRoute,
@@ -10,12 +11,17 @@ import {
 /**
  * Auth.js v5 middleware with role-based route protection.
  *
+ * Uses the edge-safe authConfig (no DB adapter, no heavy providers) so
+ * the middleware bundle stays free of Node.js-only modules like postgres.
+ *
  * - Public routes (sign-in, register, auth API): accessible without auth
  * - Admin routes (/admin/*): require authenticated user with "admin" role
  * - Protected routes: require any authenticated user
  * - API routes: return JSON 401/403 instead of redirects
  * - Session expiry: redirect to sign-in with return URL preserved
  */
+const { auth } = NextAuth(authConfig);
+
 export default auth((req) => {
   const { pathname } = req.nextUrl;
 

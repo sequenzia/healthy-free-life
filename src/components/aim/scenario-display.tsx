@@ -10,7 +10,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { SCENARIO_LABELS } from "@/lib/tracking/aim-detection";
+import { SCENARIO_LABELS } from "@/lib/tracking/aim-constants";
 
 import { ScenarioBadge } from "./scenario-badge";
 import { ModificationStepsList, type StepItem } from "./modification-steps-list";

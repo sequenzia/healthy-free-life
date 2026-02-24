@@ -14,6 +14,7 @@ import {
 } from "@/lib/auth/lockout";
 import { validateSignIn, validateGoogleSignIn } from "@/lib/auth/validate-sign-in";
 import { eq } from "drizzle-orm";
+import { authConfig } from "@/auth.config";
 
 class InvalidCredentialsError extends CredentialsSignin {
   code = "invalid_credentials";
@@ -27,27 +28,14 @@ class EmailNotInvitedError extends CredentialsSignin {
   code = "email_not_invited";
 }
 
-const THIRTY_DAYS_IN_SECONDS = 30 * 24 * 60 * 60;
-
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
   adapter: DrizzleAdapter(db, {
     usersTable: users,
     accountsTable: accounts,
     sessionsTable: sessions,
     verificationTokensTable: verificationTokens,
   }),
-  session: {
-    // JWT is required when using the Credentials provider.
-    // Auth.js does not support database sessions with Credentials.
-    strategy: "jwt",
-    maxAge: THIRTY_DAYS_IN_SECONDS,
-    updateAge: 24 * 60 * 60, // Refresh session token every 24 hours
-  },
-  pages: {
-    signIn: "/auth/sign-in",
-    error: "/auth/error",
-    verifyRequest: "/auth/verify-request",
-  },
   providers: [
     Credentials({
       id: "credentials",
@@ -113,6 +101,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
+    ...authConfig.callbacks,
     async signIn({ user, account }) {
       if (!user.email) {
         return false;
@@ -161,14 +150,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
       }
       return token;
-    },
-    async session({ session, token }) {
-      if (token && session.user) {
-        session.user.id = token.id as string;
-        session.user.role = token.role as "user" | "admin";
-        session.user.status = token.status as "invited" | "active" | "inactive";
-      }
-      return session;
     },
   },
 });
