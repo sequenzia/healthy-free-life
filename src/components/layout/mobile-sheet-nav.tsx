@@ -3,12 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Leaf } from "lucide-react";
+import { Menu, Leaf, LogOut } from "lucide-react";
+import { signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -125,6 +127,19 @@ export function MobileSheetNav() {
               </div>
             ))}
           </nav>
+
+          <SheetFooter className="border-t border-sidebar-border">
+            <button
+              onClick={() => {
+                setOpen(false);
+                signOut({ callbackUrl: "/auth/sign-in" });
+              }}
+              className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors min-h-[44px] text-foreground/70 hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <LogOut className="size-5 shrink-0" aria-hidden="true" />
+              <span>Sign out</span>
+            </button>
+          </SheetFooter>
         </SheetContent>
       </Sheet>
     </>

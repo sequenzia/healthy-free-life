@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/tooltip";
 import { useAuth } from "@/contexts/auth-context";
 import { sidebarNavGroups, adminNavGroup, type NavItem } from "@/lib/navigation";
-import { Leaf } from "lucide-react";
+import { Leaf, LogOut } from "lucide-react";
+import { signOut } from "next-auth/react";
 
 function NavLink({
   item,
@@ -150,6 +151,16 @@ export function SidebarNav() {
           </div>
         ))}
       </nav>
+
+      <div className="border-t border-sidebar-border p-3">
+        <button
+          onClick={() => signOut({ callbackUrl: "/auth/sign-in" })}
+          className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors min-h-[44px] text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <LogOut className="size-5 shrink-0" aria-hidden="true" />
+          <span>Sign out</span>
+        </button>
+      </div>
     </aside>
   );
 }
