@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Leaf, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
@@ -19,6 +19,23 @@ type PageState =
   | "error";
 
 export default function RegisterPage() {
+  return (
+    <Suspense
+      fallback={
+        <PageShell>
+          <div className="flex flex-col items-center gap-4">
+            <Loader2 className="size-8 animate-spin text-primary" />
+            <p className="text-sm text-muted-foreground">Loading...</p>
+          </div>
+        </PageShell>
+      }
+    >
+      <RegisterContent />
+    </Suspense>
+  );
+}
+
+function RegisterContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
 

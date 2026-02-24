@@ -3,13 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, handleAuthError } from "@/lib/auth";
 import { createInvitation, listInvitations } from "@/lib/invitations";
 import { validateEmailBatch } from "@/lib/admin";
-import { sendEmail } from "@/lib/email/send-email";
+import { getResendClient, sendEmail } from "@/lib/email";
 import { InvitationEmail } from "@/lib/email/templates/invitation-email";
-import { Resend } from "resend";
-
-const resend = new Resend(
-  process.env.AUTH_RESEND_KEY ?? process.env.RESEND_API_KEY,
-);
 
 function buildRegistrationUrl(token: string): string {
   const baseUrl =
@@ -95,7 +90,7 @@ export async function POST(request: NextRequest) {
       // Attempt to send the invitation email
       let emailSent = false;
       try {
-        await sendEmail(resend, {
+        await sendEmail(getResendClient(), {
           to: email,
           subject: "You're invited to join Metabolic Reboot",
           react: InvitationEmail({
